@@ -127,6 +127,7 @@ class HistoryTests(unittest.TestCase):
         import threading
         db_path = self.home / 'thread-spend' / 'attempts.sqlite3'
         db_path.parent.mkdir(mode=0o700)
+        db_path.touch(mode=0o600)
         with closing(sqlite3.connect(db_path)) as db, db:
             db.execute('CREATE TABLE recovered_charges ('
                        'response_id TEXT PRIMARY KEY, model TEXT NOT NULL, usd TEXT NOT NULL)')
